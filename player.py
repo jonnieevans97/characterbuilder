@@ -1,9 +1,9 @@
 from die import Die
-from enum import Enum
+
 
 class Player:
 
-    def __init__(self, class_type="fighter"):
+    def __init__(self):
         self.str = 0
         self.dex = 0
         self.con = 0
@@ -11,7 +11,7 @@ class Player:
         self.wis = 0
         self.cha = 0
         self.scores = []
-        self.class_type = class_type 
+         
     
     def create_stats(self):
         """Creates a stat numbers using the 4d6 drop lowest method"""
@@ -24,109 +24,203 @@ class Player:
             self.scores.append(sum(d6_results[1:]))
         
     def assign_scores(self):
-        """Assigns ability scores partially based on quick-build recommendations"""
-        #Could I have created classes that inherited from Player for each in-game "class"? Yes.
-        #Should I have? Probably.
+        """Method overridding by inherited classes that assign ability scores partially based on quick-build recommendations"""
+        #Yeah, inherited classes ended up being the way to go
+        pass
+        
+        
+class Barbarian(Player):
+    def __init__(self):
+        super.__init__(self)
+        self.skill_list = ["Animal Handling", "Athletics", "Intimidation", "Nature", "Perception", "Survival"]
+        self.skill_num = 2
+    
+    def assign_scores(self):
         temp_scores = self.scores.copy()
         temp_scores.sort()
-        
-        if self.class_type == "barbarian":
-            self.str = temp_scores.pop()
-            self.con = temp_scores.pop()
-            self.dex = temp_scores.pop()
-            self.wis = temp_scores.pop()
-            self.cha = temp_scores.pop()
-            self.int = temp_scores.pop()
-        
-        elif self.class_type == "bard":
-            self.cha = temp_scores.pop()
-            self.dex = temp_scores.pop()
-            self.wis = temp_scores.pop()
-            self.con = temp_scores.pop()
-            self.int = temp_scores.pop()
-            self.str = temp_scores.pop()
-        
-        elif self.class_type == "cleric":
-            self.wis = temp_scores.pop()
-            self.con = temp_scores.pop()
-            self.str = temp_scores.pop()
-            self.int = temp_scores.pop()
-            self.cha = temp_scores.pop()
-            self.dex = temp_scores.pop()
-        
-        elif self.class_type == "druid":
-            self.wis = temp_scores.pop()
-            self.con = temp_scores.pop()
-            self.int = temp_scores.pop()
-            self.cha = temp_scores.pop()
-            self.dex = temp_scores.pop()
-            self.str = temp_scores.pop()
-        
-        elif self.class_type == "fighter":
-            self.str = temp_scores.pop()
-            self.dex = temp_scores.pop()
-            self.con = temp_scores.pop()
-            self.int = temp_scores.pop()
-            self.wis = temp_scores.pop()
-            self.cha = temp_scores.pop()
-        
-        elif self.class_type == "monk":
-            self.dex = temp_scores.pop()
-            self.wis = temp_scores.pop()
-            self.con = temp_scores.pop()
-            self.int = temp_scores.pop()
-            self.cha = temp_scores.pop()
-            self.str = temp_scores.pop()
+        self.str = temp_scores.pop()
+        self.con = temp_scores.pop()
+        self.dex = temp_scores.pop()
+        self.wis = temp_scores.pop()
+        self.cha = temp_scores.pop()
+        self.int = temp_scores.pop()
 
-        elif self.class_type == "paladin":
-            self.str = temp_scores.pop()
-            self.cha = temp_scores.pop()
-            self.con = temp_scores.pop()
-            self.wis = temp_scores.pop()
-            self.int = temp_scores.pop()
-            self.dex = temp_scores.pop()
-        
-        elif self.class_type == "ranger":
-            self.dex = temp_scores.pop()
-            self.wis = temp_scores.pop()
-            self.con = temp_scores.pop()
-            self.str = temp_scores.pop()
-            self.cha = temp_scores.pop()
-            self.int = temp_scores.pop()
-        
-        elif self.class_type == "rogue":
-            self.dex = temp_scores.pop()
-            self.cha = temp_scores.pop()
-            self.wis = temp_scores.pop()
-            self.int = temp_scores.pop()
-            self.con = temp_scores.pop()
-            self.str = temp_scores.pop()
-        
-        elif self.class_type == "sorcerer":
-            self.cha = temp_scores.pop()
-            self.con = temp_scores.pop()
-            self.dex = temp_scores.pop()
-            self.wis = temp_scores.pop()
-            self.int = temp_scores.pop()
-            self.str = temp_scores.pop()
-        
-        elif self.class_type == "warlock":
-            self.cha = temp_scores.pop()
-            self.con = temp_scores.pop()
-            self.dex = temp_scores.pop()
-            self.int = temp_scores.pop()
-            self.str = temp_scores.pop()
-            self.wis = temp_scores.pop()
-        
-        elif self.class_type == "wizard":
-            self.int = temp_scores.pop()
-            self.con = temp_scores.pop()
-            self.dex = temp_scores.pop()
-            self.cha = temp_scores.pop()
-            self.wis = temp_scores.pop()
-            self.str = temp_scores.pop()
-        
-        else:
-            raise Exception("Not a valid class type")
+class Bard(Player):
+    def __init__(self):
+        super().__init__()
+        self.skill_list = ["Any"]
+        self.skill_num = 3
+    
+    def assign_scores(self):
+        temp_scores = self.scores.copy()
+        temp_scores.sort()
+        self.cha = temp_scores.pop()
+        self.dex = temp_scores.pop()
+        self.wis = temp_scores.pop()
+        self.con = temp_scores.pop()
+        self.int = temp_scores.pop()
+        self.str = temp_scores.pop()
 
+class Cleric(Player):
+    def __init__(self):
+        super().__init__()
+        self.skill_list = ["History", "Insight", "Medicine", "Persuasion", "Religion"]
+        self.skill_num = 2
+    
+    def assign_scores(self):
+        temp_scores = self.scores.copy()
+        temp_scores.sort()
+        self.wis = temp_scores.pop()
+        self.con = temp_scores.pop()
+        self.str = temp_scores.pop()
+        self.int = temp_scores.pop()
+        self.cha = temp_scores.pop()
+        self.dex = temp_scores.pop()
+
+class Druid(Player):
+    def __init__(self):
+        super().__init__()
+        self.skill_list = ["Arcana", "Animal Handling", "Insight", "Medicine", "Nature", "Perception", "Religion", "Survival"]
+        self.skill_num = 2
+    
+    def assign_scores(self):
+        temp_scores = self.scores.copy()
+        temp_scores.sort()
+        self.wis = temp_scores.pop()
+        self.con = temp_scores.pop()
+        self.int = temp_scores.pop()
+        self.cha = temp_scores.pop()
+        self.dex = temp_scores.pop()
+        self.str = temp_scores.pop()
+
+class Fighter(Player):
+    def __init__(self):
+        super().__init__()
+        self.skill_list = ["Acrobatics", "Animal Handling", "Athletics", "History", "Insight", "Intimidation", "Perception", "Survival"]
+        self.skill_num = 2
+    
+    def assign_scores(self):
+        temp_scores = self.scores.copy()
+        temp_scores.sort()
+        self.str = temp_scores.pop()
+        self.dex = temp_scores.pop()
+        self.con = temp_scores.pop()
+        self.int = temp_scores.pop()
+        self.wis = temp_scores.pop()
+        self.cha = temp_scores.pop()
+
+class Monk(Player):
+    def __init__(self):
+        super().__init__()
+        self.skill_list = ["Acrobatics", "Athletics", "History", "Insight", "Religion", "Stealth"]
+        self.skill_num = 2
+    
+    def assign_scores(self):
+        temp_scores = self.scores.copy()
+        temp_scores.sort()
+        self.dex = temp_scores.pop()
+        self.wis = temp_scores.pop()
+        self.con = temp_scores.pop()
+        self.int = temp_scores.pop()
+        self.cha = temp_scores.pop()
+        self.str = temp_scores.pop()
+
+class Paladin(Player):
+    def __init__(self):
+        super().__init__()
+        self.skill_list = ["Athletics", "Insight", "Intimidation", "Medicine", "Persuasion", "Religion"]
+        self.skill_num = 2
+    
+    def assign_scores(self):
+        temp_scores = self.scores.copy()
+        temp_scores.sort()
+        self.str = temp_scores.pop()
+        self.cha = temp_scores.pop()
+        self.con = temp_scores.pop()
+        self.wis = temp_scores.pop()
+        self.int = temp_scores.pop()
+        self.dex = temp_scores.pop()
+
+class Ranger(Player):
+    def __init__(self):
+        super().__init__()
+        self.skill_list = ["Animal Handling", "Athletics", "Insight", "Investigation", "Nature", "Perception", "Stealth", "Survival"]
+        self.skill_num = 3
+    
+    def assign_scores(self):
+        temp_scores = self.scores.copy()
+        temp_scores.sort()
+        self.dex = temp_scores.pop()
+        self.wis = temp_scores.pop()
+        self.con = temp_scores.pop()
+        self.str = temp_scores.pop()
+        self.cha = temp_scores.pop()
+        self.int = temp_scores.pop()
+
+class Rogue(Player):
+    def __init__(self):
+        super().__init__()
+        self.skill_list = ["Acrobatics", "Athletics", "Deception", "Insight", "Intimidation", "Investigation", "Perception", "Performance", "Persuasion", "Sleight of Hand", "Stealth"]
+        self.skill_num = 4
+    
+    def assign_scores(self):
+        temp_scores = self.scores.copy()
+        temp_scores.sort()
+        self.dex = temp_scores.pop()
+        self.cha = temp_scores.pop()
+        self.wis = temp_scores.pop()
+        self.int = temp_scores.pop()
+        self.con = temp_scores.pop()
+        self.str = temp_scores.pop()
+
+class Sorcerer(Player):
+    def __init__(self):
+        super().__init__()
+        self.skill_list = ["Arcana", "Deception", "Insight", "Intimidation", "Persuasion", "Religion"]
+        self.skill_num = 2
+    
+    def assign_scores(self):
+        temp_scores = self.scores.copy()
+        temp_scores.sort()
+        self.cha = temp_scores.pop()
+        self.con = temp_scores.pop()
+        self.dex = temp_scores.pop()
+        self.wis = temp_scores.pop()
+        self.int = temp_scores.pop()
+        self.str = temp_scores.pop()
+
+class Warlock(Player):
+    def __init__(self):
+        super().__init__()
+        self.skill_list = ["Arcana", "Deception", "History", "Intimidation", "Investigation", "Nature", "Religion"]
+        self.skill_num = 2
+    
+    def assign_scores(self):
+        temp_scores = self.scores.copy()
+        temp_scores.sort()
+        self.cha = temp_scores.pop()
+        self.con = temp_scores.pop()
+        self.dex = temp_scores.pop()
+        self.int = temp_scores.pop()
+        self.str = temp_scores.pop()
+        self.wis = temp_scores.pop()
+
+class Wizard(Player):
+    def __init__(self):
+        super().__init__()
+        self.skill_list = ["Arcana", "History", "Insight", "Investigation", "Medicine", "Religion"]
+        self.skill_num = 2
+    
+    def assign_scores(self):
+        temp_scores = self.scores.copy()
+        temp_scores.sort()
+        self.int = temp_scores.pop()
+        self.con = temp_scores.pop()
+        self.dex = temp_scores.pop()
+        self.cha = temp_scores.pop()
+        self.wis = temp_scores.pop()
+        self.str = temp_scores.pop()
+
+
+        
 
