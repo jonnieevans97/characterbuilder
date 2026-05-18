@@ -11,6 +11,11 @@ class Player:
         self.wis = 0
         self.cha = 0
         self.scores = []
+        self.hit_die = 1
+        self.health = 0
+        self.level = 1
+        self.speed = 0
+        
          
     
     def create_stats(self):
@@ -27,13 +32,159 @@ class Player:
         """Method overridding by inherited classes that assign ability scores partially based on quick-build recommendations"""
         #Yeah, inherited classes ended up being the way to go
         pass
+    
+    def roll_health(self):
+        """This method updates the hit point maximum. It rolls the hit die for all levels above 1"""
+        con_mod = self.find_modifier(self.con)
+        self.health = self.hit_die + con_mod
+        if (self.health) <= 0:
+            self.health = 1
+        if self.level > 1:
+            hit_die = Die(self.hit_die)
+            for i in range(1,self.level - 1):
+                level_result = hit_die.roll() + con_mod
+                if level_result <= 0:
+                    level_result = 1
+                self.health += level_result
+
+    def find_modifier(self, ability_score):
+        """This method returns the ability modifier"""
+        ability_mod = (ability_score - 10) // 2
+        return ability_mod 
+    
+    def find_background_skills(self, background):
+        """Returns the list of skill proficiencies acquired from the character's background"""
+        if background == "acolyte":
+            return ["Insight", "Religion"]
+        elif background == "charlatan":
+            return ["Deception", "Sleight of Hand"]
+        elif background == "criminal":
+            return ["Deception", "Stealth"]
+        elif background == "entertainer":
+            return ["Acrobatics", "Performer"]
+        elif background == "folk hero":
+            return ["Animal Handlind", "Survival"]
+        elif background == "guild artisan":
+            return ["Insight", "Persuasion"]
+        elif background == "hermit":
+            return ["Medicine", "Religion"]
+        elif background == "noble":
+            return ["History", "Persuasion"]
+        elif background == "outlander":
+            return ["Athletics", "Survival"]
+        elif background == "sage":
+            return ["Arcana", "History"]
+        elif background == "sailor":
+            return ["Athletics", "Perception"]
+        elif background == "soldier":
+            return ["Athletics", "Intimidation"]
+        elif background == "urchin":
+            return ["Sleight of Hand", "Stealth"]
+        else:
+            raise Exception("Invalid background choice")
         
+    def ability_score_increase(self, ability, amount):
+        if ability == "strength":
+            self.str += amount
+        elif ability == "dexterity":
+            self.dex += amount
+        elif ability == "constitution":
+            self.con += amount
+        elif ability == "intelligence":
+            self.int += amount
+        elif ability == "wisdom":
+            self.wis += amount
+        elif ability == "charisma":
+            self.cha += amount
+    
+    def asi_by_level(self):
+        pass
+
+    def find_ability_to_increase(self):
+        pass
+
+    def racial_bonuses(self, race):
+        """Increases Ability scores based on selected character race (2024 rules have updated the terminology to Species)"""
+        subrace = ""
+        if race == "human":
+            #Sorry, no variant human here. 
+            self.str += 1
+            self.dex += 1
+            self.con += 1
+            self.int += 1
+            self.wis += 1
+            self.cha += 1
+            self.speed = 30
+        elif race == "dwarf":
+            self.con += 2
+            self.speed = 25
+            subrace = input("Select Hill or Mountain: ").lower()
+            if subrace == "hill":
+                self.wis += 1
+                self.health += self.level
+            elif subrace == "mountain":
+                self.str += 2
+        elif race == "elf":
+            self.dex += 2
+            self.speed = 30
+            subrace = input("Select High, Wood, or Drow: ").lower()
+            if subrace == "high":
+                self.int += 1
+            elif subrace == "wood":
+                self.wis += 1
+                self.speed = 35
+            elif subrace == "drow":
+                self.cha += 1
+        elif race == "halfling":
+            self.dex += 2
+            self.speed = 25
+            subrace = input("Select Lightfoot or Stout").lower()
+            if subrace == "lightfoot":
+                self.cha += 1
+            elif subrace == "stout":
+                self.con += 1
+        elif race == "dragonborn":
+            self.str += 2
+            self.cha += 1
+            self.speed = 30
+        elif race == "gnome":
+            self.int += 2
+            self.speed = 25
+            subrace = input("Select Forest or Rock: ").lower()
+            if subrace == "forest":
+                self.dex += 1
+            elif subrace == "rock":
+                self.con += 1
+        elif race == "half-elf":
+            self.cha += 2
+            choice_1 = input("Select Strength, Dexterity, Constitution, Wisdom, or Intelligence: ").lower()
+            choice_2 = input("Select another ability score from the previous list, besides what you've already chosen: ").lower()
+            if choice_1 == "strength" or choice_2 == "strength":
+                self.str += 1
+            if choice_1 == "dexterity" or choice_2 == "dexterity":
+                self.dex += 1
+            if choice_1 == "consitution" or choice_2 == "constitution":
+                self.con += 1
+            if choice_1 == "wisdom" or choice_2 == "wisdom":
+                self.wis += 1
+            if choice_2 == "intelligence" or choice_1 == "intelligence":
+                self.int += 1
+            self.speed = 30
+        elif race == "half-orc":
+            self.str += 2
+            self.con += 1
+            self.speed = 30
+        elif race == "tiefling":
+            self.int += 1
+            self.cha += 2
+            self.speed = 30
         
 class Barbarian(Player):
     def __init__(self):
-        super.__init__(self)
+        super().__init__()
         self.skill_list = ["Animal Handling", "Athletics", "Intimidation", "Nature", "Perception", "Survival"]
         self.skill_num = 2
+        self.hit_die =12
     
     def assign_scores(self):
         temp_scores = self.scores.copy()
@@ -50,6 +201,7 @@ class Bard(Player):
         super().__init__()
         self.skill_list = ["Any"]
         self.skill_num = 3
+        self.hit_die = 8
     
     def assign_scores(self):
         temp_scores = self.scores.copy()
@@ -66,6 +218,7 @@ class Cleric(Player):
         super().__init__()
         self.skill_list = ["History", "Insight", "Medicine", "Persuasion", "Religion"]
         self.skill_num = 2
+        self.hit_die = 8
     
     def assign_scores(self):
         temp_scores = self.scores.copy()
@@ -82,6 +235,7 @@ class Druid(Player):
         super().__init__()
         self.skill_list = ["Arcana", "Animal Handling", "Insight", "Medicine", "Nature", "Perception", "Religion", "Survival"]
         self.skill_num = 2
+        self.hit_die = 8
     
     def assign_scores(self):
         temp_scores = self.scores.copy()
@@ -98,6 +252,7 @@ class Fighter(Player):
         super().__init__()
         self.skill_list = ["Acrobatics", "Animal Handling", "Athletics", "History", "Insight", "Intimidation", "Perception", "Survival"]
         self.skill_num = 2
+        self.hit_die = 10
     
     def assign_scores(self):
         temp_scores = self.scores.copy()
@@ -114,6 +269,7 @@ class Monk(Player):
         super().__init__()
         self.skill_list = ["Acrobatics", "Athletics", "History", "Insight", "Religion", "Stealth"]
         self.skill_num = 2
+        self.hit_die = 8
     
     def assign_scores(self):
         temp_scores = self.scores.copy()
@@ -130,6 +286,7 @@ class Paladin(Player):
         super().__init__()
         self.skill_list = ["Athletics", "Insight", "Intimidation", "Medicine", "Persuasion", "Religion"]
         self.skill_num = 2
+        self.hit_die = 10
     
     def assign_scores(self):
         temp_scores = self.scores.copy()
@@ -146,6 +303,7 @@ class Ranger(Player):
         super().__init__()
         self.skill_list = ["Animal Handling", "Athletics", "Insight", "Investigation", "Nature", "Perception", "Stealth", "Survival"]
         self.skill_num = 3
+        self.hit_die = 10
     
     def assign_scores(self):
         temp_scores = self.scores.copy()
@@ -162,6 +320,7 @@ class Rogue(Player):
         super().__init__()
         self.skill_list = ["Acrobatics", "Athletics", "Deception", "Insight", "Intimidation", "Investigation", "Perception", "Performance", "Persuasion", "Sleight of Hand", "Stealth"]
         self.skill_num = 4
+        self.hit_die = 8
     
     def assign_scores(self):
         temp_scores = self.scores.copy()
@@ -178,6 +337,7 @@ class Sorcerer(Player):
         super().__init__()
         self.skill_list = ["Arcana", "Deception", "Insight", "Intimidation", "Persuasion", "Religion"]
         self.skill_num = 2
+        self.hit_die = 6
     
     def assign_scores(self):
         temp_scores = self.scores.copy()
@@ -194,6 +354,7 @@ class Warlock(Player):
         super().__init__()
         self.skill_list = ["Arcana", "Deception", "History", "Intimidation", "Investigation", "Nature", "Religion"]
         self.skill_num = 2
+        self.hit_die = 8
     
     def assign_scores(self):
         temp_scores = self.scores.copy()
@@ -210,6 +371,7 @@ class Wizard(Player):
         super().__init__()
         self.skill_list = ["Arcana", "History", "Insight", "Investigation", "Medicine", "Religion"]
         self.skill_num = 2
+        self.hit_die = 6
     
     def assign_scores(self):
         temp_scores = self.scores.copy()
