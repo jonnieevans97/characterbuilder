@@ -15,6 +15,7 @@ class Player:
         self.health = 0
         self.level = 1
         self.speed = 0
+        self.armor = 10
         
          
     
@@ -187,6 +188,10 @@ class Player:
             self.int += 1
             self.cha += 2
             self.speed = 30
+    
+    def set_armor(self):
+        #This gets overwritten by the individual classes. The armor class gets set to the highest number based on starting equipment, or what it would be using a class feature like Unarmored Defense
+        pass
         
 class Barbarian(Player):
     def __init__(self):
@@ -252,7 +257,10 @@ class Barbarian(Player):
                 self.ability_score_increase("wisdom",2)
             else:
                 self.ability_score_increase("wisdom",1)
-                self.ability_score_increase("charisma",1) 
+                self.ability_score_increase("charisma",1)
+
+    def set_armor(self):
+        self.set_armor += self.find_modifier(self.dex) + self.find_modifier(self.con) 
 
 class Bard(Player):
     def __init__(self):
@@ -309,6 +317,9 @@ class Bard(Player):
             else:
                 self.ability_score_increase("constitution",1)
                 self.ability_score_increase("intelligence",1)
+    
+    def set_armor(self):
+        self.armor = 11 + self.find_modifier(self.dex)
 
 class Cleric(Player):
     def __init__(self):
@@ -365,6 +376,18 @@ class Cleric(Player):
             else:
                 self.ability_score_increase("charisma",1)
                 self.ability_score_increase("intelligence",1)
+    
+    def set_armor(self):
+        dex_mod = self.find_modifier(self.dex)
+        leather_armor = 11 + dex_mod
+        if dex_mod > 2:
+            scale_mail = 14 + 2
+        else:
+            scale_mail = 14 + dex_mod
+        if leather_armor > scale_mail:
+            self.armor = leather_armor
+        else:
+            self.armor = scale_mail
 
 class Druid(Player):
     def __init__(self):
@@ -421,6 +444,9 @@ class Druid(Player):
             else:
                 self.ability_score_increase("dexterity",1)
                 self.ability_score_increase("charisma",1)
+    
+    def set_armor(self):
+        self.armor = 11 + self.find_modifier(self.dex)
 
 class Fighter(Player):
     def __init__(self):
@@ -485,6 +511,14 @@ class Fighter(Player):
             else:
                 self.ability_score_increase("wisdom",1)
                 self.ability_score_increase("intelligence",1)
+    
+    def set_armor(self):
+        leather_armor = 11 + self.find_modifier(self.dex)
+        chain_mail = 16
+        if leather_armor > chain_mail:
+            self.armor = leather_armor
+        else:
+            self.armor = chain_mail
 
 class Monk(Player):
     def __init__(self):
@@ -556,6 +590,9 @@ class Monk(Player):
             else:
                 self.ability_score_increase("charisma",1)
                 self.ability_score_increase("intelligence",1)
+    
+    def set_armor(self):
+        self.armor += self.find_modifier(self.dex) + self.find_modifier(self.wis)
 
 class Paladin(Player):
     def __init__(self):
@@ -613,6 +650,9 @@ class Paladin(Player):
                 self.ability_score_increase("intelligence",1)
                 self.ability_score_increase("wisdom",1)
 
+    def set_armor(self):
+        self.armor = 16
+
 class Ranger(Player):
     def __init__(self):
         super().__init__()
@@ -669,6 +709,17 @@ class Ranger(Player):
             else:
                 self.ability_score_increase("charisma",1)
                 self.ability_score_increase("strength",1)
+    def set_armor(self):
+        dex_mod = self.find_modifier(self.dex)
+        leather_armor = 11 + dex_mod
+        if dex_mod > 2:
+            scale_mail = 14 + 2
+        else:
+            scale_mail = 14 + dex_mod
+        if leather_armor > scale_mail:
+            self.armor = leather_armor
+        else:
+            self.armor = scale_mail
     
     
 
@@ -733,6 +784,9 @@ class Rogue(Player):
             else:
                 self.ability_score_increase("constitution",1)
                 self.ability_score_increase("intelligence",1)
+    
+    def set_armor(self):
+        self.armor = 11 + self.find_modifier(self.dex)
 
 class Sorcerer(Player):
     def __init__(self):
@@ -790,6 +844,9 @@ class Sorcerer(Player):
             else:
                 self.ability_score_increase("intelligence",1)
                 self.ability_score_increase("wisdom",1)
+    
+    def set_armor(self):
+        self.armor += self.find_modifier(self.dex)
 
 class Warlock(Player):
     def __init__(self):
@@ -847,6 +904,8 @@ class Warlock(Player):
             else:
                 self.ability_score_increase("strength",1)
                 self.ability_score_increase("intelligence",1)
+    def set_armor(self):
+        self.armor = 11 + self.find_modifier(self.dex)
 
 class Wizard(Player):
     def __init__(self):
@@ -904,6 +963,8 @@ class Wizard(Player):
             else:
                 self.ability_score_increase("wisdom",1)
                 self.ability_score_increase("charisma",1)
+    def set_armor(self):
+        self.armor += self.find_modifier(self.dex)
 
 
         
