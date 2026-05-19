@@ -36,7 +36,7 @@ class Player:
     def roll_health(self):
         """This method updates the hit point maximum. It rolls the hit die for all levels above 1"""
         con_mod = self.find_modifier(self.con)
-        self.health = self.hit_die + con_mod
+        self.health += self.hit_die + con_mod
         if (self.health) <= 0:
             self.health = 1
         if self.level > 1:
