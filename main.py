@@ -37,9 +37,10 @@ def main():
     character_race = input("Select from Human, Dwarf, Elf, Halfling, Dragonborn, Gnome, Half-Elf, Half-Orc, or Tiefling: ")
     player.create_stats()
     player.assign_scores()
-    player.roll_health()
     player.racial_bonuses(character_race.lower())
-    print(f"Making a {class_type.upper()}")
+    player.asi_by_level()
+    player.roll_health()
+    print(f"Making a(n) {character_race.upper()} {class_type.upper()}")
     print(f"Strength: {player.str}")
     print(f"Dexterity: {player.dex}")
     print(f"Constitution: {player.con}")
@@ -48,7 +49,7 @@ def main():
     print(f"Charisma: {player.cha}")
     print(f"Your hit point maximum is {player.health}")
     print(f"You have a speed of {player.speed}")
-    print(f"You receive the following skills from your {background} background: {background_skills}")
+    print(f"You receive the following skills from your {background.upper()} background: {background_skills}")
     print(f"You may choose {player.skill_num} skills from the following: {player.skill_list}")
 
 

@@ -98,7 +98,16 @@ class Player:
             self.cha += amount
     
     def asi_by_level(self):
-        pass
+        if self.level >= 4:
+            self.find_ability_to_increase()
+        if self.level >= 8:
+            self.find_ability_to_increase()
+        if self.level >= 12:
+            self.find_ability_to_increase()
+        if self.level >= 16:
+            self.find_ability_to_increase()
+        if self.level >= 19:
+            self.find_ability_to_increase()
 
     def find_ability_to_increase(self):
         pass
@@ -195,6 +204,55 @@ class Barbarian(Player):
         self.wis = temp_scores.pop()
         self.cha = temp_scores.pop()
         self.int = temp_scores.pop()
+    
+    def asi_by_level(self):
+        #At level 5, Barbarians get the Fast Movement Feature
+        super().asi_by_level()
+        if self.level >= 5:
+            self.speed += 10
+        if self.level == 20:
+            self.str += 4
+            self.con += 4
+    
+    def find_ability_to_increase(self):
+        #This is meant to prioritize the most important ability scores, and prioritize making even number increases
+        if self.str <= 18 and self.str % 2 == 0:
+            self.ability_score_increase("strength", 2)
+        elif self.str <= 19  and self.str % 2 != 0:
+            if self.con <= 18 and self.con % 2 == 0:
+                self.ability_score_increase("constitution", 2)
+            elif self.con <= 19 and self.con % 2 != 0:
+                self.ability_score_increase("strength",1)
+                self.ability_score_increase("constitution", 1)
+            elif self.con == 20 and self.dex <= 19 and self.dex % 2 != 0:
+                self.ability_score_increase("strength", 1)
+                self.ability_score_increase("dexterity", 1)
+            else:
+                self.ability_score_increase("dexterity", 2)
+        elif self.str == 20 and self.con < 20:
+            if self.con % 2 == 0:
+                self.ability_score_increase("constitution", 2)
+            elif self.con % 2 != 0:
+                if self.dex < 20 and self.dex % 2 == 0:
+                    self.ability_score_increase("dexterity", 2)
+                elif self.dex < 20 and self.dex %2 != 0:
+                    self.ability_score_increase("constitution",1)
+                    self.ability_score_increase("dexterity",1)
+        elif self.str == 20 and self.con == 20:
+            if self.dex < 20 and self.dex % 2 == 0:
+                self.ability_score_increase("dexterity",2)
+            elif self.dex < 20 and self.dex %2 != 0:
+                if self.wis % 2 == 0:
+                    self.ability_score_increase("wisdom",2)
+                else:
+                    self.ability_score_increase("dexterity",1)
+                    self.ability_score_increase("wisdom",1)
+        else:
+            if self.wis % 2 == 0:
+                self.ability_score_increase("wisdom",2)
+            else:
+                self.ability_score_increase("wisdom",1)
+                self.ability_score_increase("charisma",1) 
 
 class Bard(Player):
     def __init__(self):
@@ -212,6 +270,45 @@ class Bard(Player):
         self.con = temp_scores.pop()
         self.int = temp_scores.pop()
         self.str = temp_scores.pop()
+    
+    def find_ability_to_increase(self):
+        if self.cha <= 18 and self.cha % 2 == 0:
+            self.ability_score_increase("charisma", 2)
+        elif self.cha <= 19  and self.cha % 2 != 0:
+            if self.dex <= 18 and self.dex % 2 == 0:
+                self.ability_score_increase("dexterity", 2)
+            elif self.dex <= 19 and self.dex % 2 != 0:
+                self.ability_score_increase("charisma",1)
+                self.ability_score_increase("dexterity", 1)
+            elif self.dex == 20 and self.wis <= 19 and self.wis % 2 != 0:
+                self.ability_score_increase("charisma", 1)
+                self.ability_score_increase("wisdom", 1)
+            else:
+                self.ability_score_increase("wisdom", 2)
+        elif self.cha == 20 and self.dex < 20:
+            if self.dex % 2 == 0:
+                self.ability_score_increase("dexterity", 2)
+            elif self.dex % 2 != 0:
+                if self.wis < 20 and self.wis % 2 == 0:
+                    self.ability_score_increase("wisdom", 2)
+                elif self.wis < 20 and self.wis %2 != 0:
+                    self.ability_score_increase("wisdom",1)
+                    self.ability_score_increase("dexterity",1)
+        elif self.cha == 20 and self.dex == 20:
+            if self.wis < 20 and self.wis % 2 == 0:
+                self.ability_score_increase("wisdom",2)
+            elif self.wis < 20 and self.wis %2 != 0:
+                if self.con % 2 == 0:
+                    self.ability_score_increase("constitution",2)
+                else:
+                    self.ability_score_increase("constitution",1)
+                    self.ability_score_increase("wisdom",1)
+        else:
+            if self.con % 2 == 0:
+                self.ability_score_increase("constitution",2)
+            else:
+                self.ability_score_increase("constitution",1)
+                self.ability_score_increase("intelligence",1)
 
 class Cleric(Player):
     def __init__(self):
@@ -229,6 +326,45 @@ class Cleric(Player):
         self.int = temp_scores.pop()
         self.cha = temp_scores.pop()
         self.dex = temp_scores.pop()
+    
+    def find_ability_to_increase(self):
+        if self.wis <= 18 and self.wis % 2 == 0:
+            self.ability_score_increase("wisdom", 2)
+        elif self.wis <= 19  and self.wis % 2 != 0:
+            if self.con <= 18 and self.con % 2 == 0:
+                self.ability_score_increase("constitution", 2)
+            elif self.con <= 19 and self.con % 2 != 0:
+                self.ability_score_increase("wisdom",1)
+                self.ability_score_increase("constitution", 1)
+            elif self.con == 20 and self.str <= 19 and self.str % 2 != 0:
+                self.ability_score_increase("wisdom", 1)
+                self.ability_score_increase("strength", 1)
+            else:
+                self.ability_score_increase("strength", 2)
+        elif self.wis == 20 and self.con < 20:
+            if self.con % 2 == 0:
+                self.ability_score_increase("constitution", 2)
+            elif self.con % 2 != 0:
+                if self.str < 20 and self.str % 2 == 0:
+                    self.ability_score_increase("strength", 2)
+                elif self.str < 20 and self.str %2 != 0:
+                    self.ability_score_increase("strength",1)
+                    self.ability_score_increase("constitution",1)
+        elif self.wis == 20 and self.con == 20:
+            if self.str < 20 and self.str % 2 == 0:
+                self.ability_score_increase("strength",2)
+            elif self.str < 20 and self.str %2 != 0:
+                if self.int % 2 == 0:
+                    self.ability_score_increase("intelligence",2)
+                else:
+                    self.ability_score_increase("intelligence",1)
+                    self.ability_score_increase("strength",1)
+        else:
+            if self.int % 2 == 0:
+                self.ability_score_increase("intelligence",2)
+            else:
+                self.ability_score_increase("charisma",1)
+                self.ability_score_increase("intelligence",1)
 
 class Druid(Player):
     def __init__(self):
@@ -246,6 +382,45 @@ class Druid(Player):
         self.cha = temp_scores.pop()
         self.dex = temp_scores.pop()
         self.str = temp_scores.pop()
+    
+    def find_ability_to_increase(self):
+        if self.wis <= 18 and self.wis % 2 == 0:
+            self.ability_score_increase("wisdom", 2)
+        elif self.wis <= 19  and self.wis % 2 != 0:
+            if self.con <= 18 and self.con % 2 == 0:
+                self.ability_score_increase("constitution", 2)
+            elif self.con <= 19 and self.con % 2 != 0:
+                self.ability_score_increase("wisdom",1)
+                self.ability_score_increase("constitution", 1)
+            elif self.con == 20 and self.int <= 19 and self.int % 2 != 0:
+                self.ability_score_increase("wisdom", 1)
+                self.ability_score_increase("intelligence", 1)
+            else:
+                self.ability_score_increase("intelligence", 2)
+        elif self.wis == 20 and self.con < 20:
+            if self.con % 2 == 0:
+                self.ability_score_increase("constitution", 2)
+            elif self.con % 2 != 0:
+                if self.int < 20 and self.int % 2 == 0:
+                    self.ability_score_increase("intelligence", 2)
+                elif self.int < 20 and self.int %2 != 0:
+                    self.ability_score_increase("intelligence",1)
+                    self.ability_score_increase("constitution",1)
+        elif self.wis == 20 and self.con == 20:
+            if self.int < 20 and self.int % 2 == 0:
+                self.ability_score_increase("intelligence",2)
+            elif self.int < 20 and self.int %2 != 0:
+                if self.cha % 2 == 0:
+                    self.ability_score_increase("charisma",2)
+                else:
+                    self.ability_score_increase("charisma",1)
+                    self.ability_score_increase("intelligence",1)
+        else:
+            if self.cha % 2 == 0:
+                self.ability_score_increase("charisma",2)
+            else:
+                self.ability_score_increase("dexterity",1)
+                self.ability_score_increase("charisma",1)
 
 class Fighter(Player):
     def __init__(self):
@@ -263,6 +438,53 @@ class Fighter(Player):
         self.int = temp_scores.pop()
         self.wis = temp_scores.pop()
         self.cha = temp_scores.pop()
+    
+    def asi_by_level(self):
+        super().asi_by_level()
+        if self.level >= 6:
+            self.find_ability_to_increase()
+        if self.level >= 14:
+            self.find_ability_to_increase()
+    
+    def find_ability_to_increase(self):
+        #str, dex, con, int, wis
+        if self.str <= 18 and self.str % 2 == 0:
+            self.ability_score_increase("strength", 2)
+        elif self.str <= 19  and self.str % 2 != 0:
+            if self.dex <= 18 and self.dex % 2 == 0:
+                self.ability_score_increase("dexterity", 2)
+            elif self.dex <= 19 and self.dex % 2 != 0:
+                self.ability_score_increase("strength",1)
+                self.ability_score_increase("dexterity", 1)
+            elif self.dex == 20 and self.con <= 19 and self.con % 2 != 0:
+                self.ability_score_increase("strength", 1)
+                self.ability_score_increase("constitution", 1)
+            else:
+                self.ability_score_increase("constitution", 2)
+        elif self.str == 20 and self.dex < 20:
+            if self.dex % 2 == 0:
+                self.ability_score_increase("dexterity", 2)
+            elif self.dex % 2 != 0:
+                if self.con < 20 and self.con % 2 == 0:
+                    self.ability_score_increase("constitution", 2)
+                elif self.con < 20 and self.con %2 != 0:
+                    self.ability_score_increase("constitution",1)
+                    self.ability_score_increase("dexterity",1)
+        elif self.str == 20 and self.dex == 20:
+            if self.con < 20 and self.con % 2 == 0:
+                self.ability_score_increase("constitution",2)
+            elif self.con < 20 and self.con %2 != 0:
+                if self.int % 2 == 0:
+                    self.ability_score_increase("intelligence",2)
+                else:
+                    self.ability_score_increase("intelligence",1)
+                    self.ability_score_increase("constitution",1)
+        else:
+            if self.int % 2 == 0:
+                self.ability_score_increase("intelligence",2)
+            else:
+                self.ability_score_increase("wisdom",1)
+                self.ability_score_increase("intelligence",1)
 
 class Monk(Player):
     def __init__(self):
@@ -280,6 +502,60 @@ class Monk(Player):
         self.int = temp_scores.pop()
         self.cha = temp_scores.pop()
         self.str = temp_scores.pop()
+    
+    def asi_by_level(self):
+        #In addition to ability score increases, Monks gain movement speed at different levels due to the Fast Movement feature
+        super().asi_by_level()
+        if self.level >= 2:
+            self.speed += 10
+        if self.level >= 6:
+            self.speed += 5
+        if self.level >= 10:
+            self.speed += 5
+        if self.level >= 14:
+            self.speed += 5
+        if self.level >= 18:
+            self.speed += 5
+    
+    def find_ability_to_increase(self):
+        #dex, wis, con, int, cha
+        if self.dex <= 18 and self.dex % 2 == 0:
+            self.ability_score_increase("dexterity", 2)
+        elif self.dex <= 19  and self.dex % 2 != 0:
+            if self.wis <= 18 and self.wis % 2 == 0:
+                self.ability_score_increase("wisdom", 2)
+            elif self.wis <= 19 and self.wis % 2 != 0:
+                self.ability_score_increase("dexterity",1)
+                self.ability_score_increase("wisdom", 1)
+            elif self.wis == 20 and self.con <= 19 and self.con % 2 != 0:
+                self.ability_score_increase("dexterity", 1)
+                self.ability_score_increase("constitution", 1)
+            else:
+                self.ability_score_increase("constitution", 2)
+        elif self.dex == 20 and self.wis < 20:
+            if self.wis % 2 == 0:
+                self.ability_score_increase("wisdom", 2)
+            elif self.wis % 2 != 0:
+                if self.con < 20 and self.con % 2 == 0:
+                    self.ability_score_increase("constitution", 2)
+                elif self.con < 20 and self.con %2 != 0:
+                    self.ability_score_increase("constitution",1)
+                    self.ability_score_increase("wisdom",1)
+        elif self.dex == 20 and self.wis == 20:
+            if self.con < 20 and self.con % 2 == 0:
+                self.ability_score_increase("constitution",2)
+            elif self.con < 20 and self.con %2 != 0:
+                if self.int % 2 == 0:
+                    self.ability_score_increase("intelligence",2)
+                else:
+                    self.ability_score_increase("intelligence",1)
+                    self.ability_score_increase("constitution",1)
+        else:
+            if self.int % 2 == 0:
+                self.ability_score_increase("intelligence",2)
+            else:
+                self.ability_score_increase("charisma",1)
+                self.ability_score_increase("intelligence",1)
 
 class Paladin(Player):
     def __init__(self):
@@ -331,6 +607,11 @@ class Rogue(Player):
         self.int = temp_scores.pop()
         self.con = temp_scores.pop()
         self.str = temp_scores.pop()
+    
+    def asi_by_level(self):
+        super().asi_by_level()
+        if self.level >= 10:
+            self.find_ability_to_increase()
 
 class Sorcerer(Player):
     def __init__(self):
