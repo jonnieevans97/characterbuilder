@@ -78,7 +78,7 @@ def main():
     print(f"Wisdom: {player.wis}")
     print(f"Charisma: {player.cha}")
     print(f"Your hit point maximum is {player.health}")
-    print(f"You have an armor class of {player.armor}")
+    print(f"You have an armor class of {player.armor} from {player.armor_type}")
     print(f"You have a speed of {player.speed}")
     print(f"You receive the following skills from your {background.upper()} background: {background_skills}")
     print(f"You may choose {player.skill_num} skills from the following: {player.skill_list}")
