@@ -116,6 +116,7 @@ class Player:
     def racial_bonuses(self, race):
         """Increases Ability scores based on selected character race (2024 rules have updated the terminology to Species)"""
         subrace = ""
+        valid_subrace = False
         if race == "human":
             #Sorry, no variant human here. 
             self.str += 1
@@ -129,6 +130,12 @@ class Player:
             self.con += 2
             self.speed = 25
             subrace = input("Select Hill or Mountain: ").lower()
+            while not valid_subrace:
+                if subrace == "hill" or subrace == "mountain":
+                    valid_subrace = True
+                else:
+                    print("Not a valid option")
+                    subrace = input("Select Hill or Mountain: ").lower()
             if subrace == "hill":
                 self.wis += 1
                 self.health += self.level
@@ -138,6 +145,13 @@ class Player:
             self.dex += 2
             self.speed = 30
             subrace = input("Select High, Wood, or Drow: ").lower()
+            while not valid_subrace:
+                if subrace == "high" or subrace == "wood" or subrace == "drow":
+                    valid_subrace = True
+                else:
+                    print("Not a valid option")
+                    subrace = input("Select High, Wood, or Drow: ").lower()
+
             if subrace == "high":
                 self.int += 1
             elif subrace == "wood":
@@ -149,6 +163,12 @@ class Player:
             self.dex += 2
             self.speed = 25
             subrace = input("Select Lightfoot or Stout").lower()
+            while not valid_subrace:
+                if subrace == "lightfoot" or subrace == "stout":
+                    valid_subrace = True
+                else:
+                    print("Not a valid option")
+                    subrace = input("Select Lightfoot or Stout").lower()
             if subrace == "lightfoot":
                 self.cha += 1
             elif subrace == "stout":
@@ -161,14 +181,39 @@ class Player:
             self.int += 2
             self.speed = 25
             subrace = input("Select Forest or Rock: ").lower()
+            while not valid_subrace:
+                if subrace == "forest" or subrace == "rock":
+                    valid_subrace = True
+                else:
+                    print("Not a valid option")
+                    subrace = input("Select Forest or Rock: ").lower()
             if subrace == "forest":
                 self.dex += 1
             elif subrace == "rock":
                 self.con += 1
         elif race == "half-elf":
             self.cha += 2
+            valid_choice_1 = False
+            valid_choice_2 = False
+            ability_list = ["strength", "dexterity", "constitution", "wisdom", "intelligence"]
             choice_1 = input("Select Strength, Dexterity, Constitution, Wisdom, or Intelligence: ").lower()
+            while not valid_choice_1:
+                if choice_1 in ability_list:
+                    valid_choice_1 = True
+                else:
+                    print("Not a valid option")
+                    choice_1 = input("Select Strength, Dexterity, Constitution, Wisdom, or Intelligence: ").lower()
             choice_2 = input("Select another ability score from the previous list, besides what you've already chosen: ").lower()
+            while not valid_choice_2:
+                if choice_2 == choice_1:
+                    print("Cannot be the same as previous choice")
+                    choice_2 = input("Select another ability score from the previous list, besides what you've already chosen: ").lower()
+                elif choice_2 in ability_list:
+                    valid_choice_2 = True
+                else:
+                    print("Not a valid option")
+                    choice_2 = input("Select another ability score from the previous list, besides what you've already chosen: ").lower()
+
             if choice_1 == "strength" or choice_2 == "strength":
                 self.str += 1
             if choice_1 == "dexterity" or choice_2 == "dexterity":
