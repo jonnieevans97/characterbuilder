@@ -56,17 +56,17 @@ def main():
     background_skills = player.find_background_skills(background)
     valid_race = False
     race_list = ["human", "dwarf", "elf", "halfling", "dragonborn", "gnome", "half-elf", "half-orc", "tiefling"]
-    character_race = input("Select from Human, Dwarf, Elf, Halfling, Dragonborn, Gnome, Half-Elf, Half-Orc, or Tiefling: ")
+    character_race = input("Select from Human, Dwarf, Elf, Halfling, Dragonborn, Gnome, Half-Elf, Half-Orc, or Tiefling: ").lower()
     while not valid_race:
         if character_race in race_list:
             valid_race = True
         else:
             print("Not a valid selection")
-            character_race = input("Select from Human, Dwarf, Elf, Halfling, Dragonborn, Gnome, Half-Elf, Half-Orc, or Tiefling: ")
+            character_race = input("Select from Human, Dwarf, Elf, Halfling, Dragonborn, Gnome, Half-Elf, Half-Orc, or Tiefling: ").lower()
 
     player.create_stats()
     player.assign_scores()
-    player.racial_bonuses(character_race.lower())
+    player.racial_bonuses(character_race)
     player.asi_by_level()
     player.roll_health()
     player.set_armor()
