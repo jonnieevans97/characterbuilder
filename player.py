@@ -17,6 +17,7 @@ class Player:
         self.speed = 0
         self.armor = 10
         self.armor_type = ""
+        self.feature = ""
         
          
     
@@ -244,7 +245,8 @@ class Barbarian(Player):
         super().__init__()
         self.skill_list = ["Animal Handling", "Athletics", "Intimidation", "Nature", "Perception", "Survival"]
         self.skill_num = 2
-        self.hit_die =12
+        self.hit_die = 12
+        self.feature = "Rage"
     
     def assign_scores(self):
         temp_scores = self.scores.copy()
@@ -315,6 +317,7 @@ class Bard(Player):
         self.skill_list = ["Any"]
         self.skill_num = 3
         self.hit_die = 8
+        self.feature = "Bardic Inspiration"
     
     def assign_scores(self):
         temp_scores = self.scores.copy()
@@ -375,6 +378,7 @@ class Cleric(Player):
         self.skill_list = ["History", "Insight", "Medicine", "Persuasion", "Religion"]
         self.skill_num = 2
         self.hit_die = 8
+        self.feature = "Channel Divinity"
     
     def assign_scores(self):
         temp_scores = self.scores.copy()
@@ -445,6 +449,7 @@ class Druid(Player):
         self.skill_list = ["Arcana", "Animal Handling", "Insight", "Medicine", "Nature", "Perception", "Religion", "Survival"]
         self.skill_num = 2
         self.hit_die = 8
+        self.feature = "Wildshape"
     
     def assign_scores(self):
         temp_scores = self.scores.copy()
@@ -505,6 +510,7 @@ class Fighter(Player):
         self.skill_list = ["Acrobatics", "Animal Handling", "Athletics", "History", "Insight", "Intimidation", "Perception", "Survival"]
         self.skill_num = 2
         self.hit_die = 10
+        self.feature = "Second Wind and Action Surge"
     
     def assign_scores(self):
         temp_scores = self.scores.copy()
@@ -579,6 +585,7 @@ class Monk(Player):
         self.skill_list = ["Acrobatics", "Athletics", "History", "Insight", "Religion", "Stealth"]
         self.skill_num = 2
         self.hit_die = 8
+        self.feature = "Martial Arts"
     
     def assign_scores(self):
         temp_scores = self.scores.copy()
@@ -654,6 +661,7 @@ class Paladin(Player):
         self.skill_list = ["Athletics", "Insight", "Intimidation", "Medicine", "Persuasion", "Religion"]
         self.skill_num = 2
         self.hit_die = 10
+        self.feature = "Divine Smite"
     
     def assign_scores(self):
         temp_scores = self.scores.copy()
@@ -714,6 +722,7 @@ class Ranger(Player):
         self.skill_list = ["Animal Handling", "Athletics", "Insight", "Investigation", "Nature", "Perception", "Stealth", "Survival"]
         self.skill_num = 3
         self.hit_die = 10
+        self.feature = "Favored Enemy"
     
     def assign_scores(self):
         temp_scores = self.scores.copy()
@@ -786,6 +795,7 @@ class Rogue(Player):
         self.skill_list = ["Acrobatics", "Athletics", "Deception", "Insight", "Intimidation", "Investigation", "Perception", "Performance", "Persuasion", "Sleight of Hand", "Stealth"]
         self.skill_num = 4
         self.hit_die = 8
+        self.feature = "Sneak Attack"
     
     def assign_scores(self):
         temp_scores = self.scores.copy()
@@ -852,6 +862,7 @@ class Sorcerer(Player):
         self.skill_list = ["Arcana", "Deception", "Insight", "Intimidation", "Persuasion", "Religion"]
         self.skill_num = 2
         self.hit_die = 6
+        self.feature = "Sorcery Points"
     
     def assign_scores(self):
         temp_scores = self.scores.copy()
@@ -913,6 +924,7 @@ class Warlock(Player):
         self.skill_list = ["Arcana", "Deception", "History", "Intimidation", "Investigation", "Nature", "Religion"]
         self.skill_num = 2
         self.hit_die = 8
+        self.feature = "Eldritch Invocation"
     
     def assign_scores(self):
         temp_scores = self.scores.copy()
@@ -973,6 +985,7 @@ class Wizard(Player):
         self.skill_list = ["Arcana", "History", "Insight", "Investigation", "Medicine", "Religion"]
         self.skill_num = 2
         self.hit_die = 6
+        self.feature = "Arcane Recovery and Spellbook"
     
     def assign_scores(self):
         temp_scores = self.scores.copy()

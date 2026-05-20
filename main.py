@@ -82,6 +82,7 @@ def main():
     print(f"You have a speed of {player.speed}")
     print(f"You receive the following skills from your {background.upper()} background: {background_skills}")
     print(f"You may choose {player.skill_num} skills from the following: {player.skill_list}")
+    print(f"Your notable class feature(s): {player.feature}")
 
 
 def convert_level_to_int(level):
